@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tiktok-video-editor
+    env: python
+    region: singapore    # Asia နဲ့ နီးဆုံး Region
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+      apt-get install -y ffmpeg 2>/dev/null || true
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false    # Render Dashboard မှာ ထည့်ပါ (secret)
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /
